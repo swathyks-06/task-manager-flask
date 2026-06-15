@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="../../static/css/dashboard.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Task Manager</h2>
+</nav>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="/tasks">Tasks</a>
+            </li>
+
+            <li>
+                <a href="/profile">Profile</a>
+            </li>
+
+            <li>
+                <a href="/logout">Logout</a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="welcome-box">
+            <h2>Welcome, {{ user_name }} 👋</h2>
+        </div>
+
+        <!-- Dashboard Cards -->
+
+        <div class="cards">
+
+            <div class="card total">
+                <h3>Total Tasks</h3>
+                <p>{{ total_tasks }}</p>
+            </div>
+
+            <div class="card completed">
+                <h3>Completed</h3>
+                <p>{{ completed_tasks }}</p>
+            </div>
+
+            <div class="card pending">
+                <h3>Pending</h3>
+                <p>{{ pending_tasks }}</p>
+            </div>
+
+            <div class="card overdue">
+                <h3>Overdue</h3>
+                <p>0</p>
+            </div>
+
+        </div>
+
+        <!-- Recent Tasks -->
+
+        <div class="task-table">
+
+            <h2>Recent Tasks</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Task</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for task in recent_tasks %}
+
+                    <tr>
+
+                        <td>{{ task.title }}</td>
+
+                        <td>{{ task.priority }}</td>
+
+                        <td>{{ task.status }}</td>
+
+                        <td>{{ task.due_date }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

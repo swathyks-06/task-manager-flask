@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="../../static/css/profile.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Task Manager</h2>
+</nav>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/tasks">Tasks</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <main class="content">
+
+        <div class="profile-card">
+
+            <div class="profile-image">
+
+                <img
+                src="../../static/images/profile.png"
+                alt="Profile">
+
+            </div>
+
+            <h1>{{ user.name }}</h1>
+
+            <p>{{ user.email }}</p>
+
+            <form method="POST">
+
+                <input
+                type="text"
+                name="name"
+                value="{{ user.name }}"
+                placeholder="Full Name"
+                required>
+
+                <input
+                type="email"
+                name="email"
+                value="{{ user.email }}"
+                placeholder="Email Address"
+                required>
+
+                <button type="submit">
+                    Update Profile
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
